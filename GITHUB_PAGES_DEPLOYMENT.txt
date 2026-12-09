@@ -1,0 +1,41 @@
+ANOTHER PAIR OF ARMS — GitHub Pages deployment
+================================================
+
+WHY THE LIVE PAGE WAS BLUE
+The repository currently contains the loose root files but is missing the nested
+folders required by index.html. The browser therefore cannot load the GIF
+manifest and supporting assets, so site.js cannot build the page.
+
+UPLOAD THE WHOLE PROJECT, NOT JUST THE LOOSE FILES
+Keep this exact structure at the ROOT of the repository:
+
+  index.html
+  site.js, scenes.js, chaos.js, fx.js, os.js, arcade.js, zelda.js,
+  notes.js, eggs.js, sound.js, media.js
+  style.css, scenes.css, merge.css
+  assets/
+    manifest.js
+    camsword.js
+    gifs/
+    camsword/
+    tex/
+    sfx/
+  fonts/
+  dream/
+
+Do not rename folders or change capitalization. In particular, assets/ is not
+optional: the site depends on assets/manifest.js before the rest of the scripts
+can run. The page now displays a readable error panel if those dependencies are
+missing instead of silently leaving a blue screen.
+
+RECOMMENDED METHOD
+1. Open GitHub Desktop and clone your repository.
+2. Extract this ZIP.
+3. Copy ALL of the extracted contents into the cloned repository folder.
+4. Allow folders such as assets, fonts, and dream to merge/copy into the repo.
+5. Commit the changes and push to origin/main.
+6. In the repository, confirm that assets/, fonts/, and dream/ appear beside
+   index.html. GitHub Pages should use main / (root).
+
+The ZIP is already arranged with index.html at its root. Do not upload the ZIP
+file itself as the website; extract it and upload its contents.

@@ -56,6 +56,16 @@
     const themed = bag(poolFor(tags)), any = bag(ALL);
     const draw = () => (R() < .74 ? themed() : any());
     const placed = [], out = [];
+    // A loose composition grid gives each section a visual rhythm. GIFs still
+    // vary in size, tilt and overlap, but their centres follow deliberate rails.
+    const railCount = mobile ? 4 : Math.max(6, Math.min(8, Math.round(W / 175)));
+    const cellW = W / railCount;
+    const rails = Array.from({ length: railCount }, (_, i) => (i + .5) * cellW);
+    const railOrder = [];
+    for (let i = 0; i < railCount; i++) railOrder.push(i % 2 === 0 ? i / 2 : railCount - 1 - Math.floor(i / 2));
+    const bandUses = new Map();
+    const sectionId = page.closest('.sec')?.id || page.dataset.tags || '';
+    const bandOffset = [...String(sectionId)].reduce((n, ch) => n + ch.charCodeAt(0), 0) % railCount;
     const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     const inter = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 
@@ -76,18 +86,26 @@
     }
     function commit(it) { placed.push(it); out.push(it); }
     function tryPlace(y0, y1, c) {
+      const band = Math.floor(y0 / step);
+      const used = bandUses.get(band) || 0;
       for (let t = 0; t < 26; t++) {
         const f = draw(), k = kindOf(f), b = BASE[k];
         let s = rnd(b[0], b[1]) * lerp(1, 1.5, c) * (mobile ? .8 : 1);
         const mw = META[f][0] * s, mh = META[f][1] * s;
         const capW = W * (k === 'wide' ? .62 : .3), capH = lerp(150, 300, c);
         s *= Math.min(1, capW / mw, capH / mh);
-        const rot = (R() < .5 ? -1 : 1) * rnd(0, lerp(2, 34, c)) * (k === 'wide' ? .5 : 1);
-        const cx = rnd(10, W - 10), cy = rnd(y0, y1);
+        const slot = railOrder[(band + bandOffset + used + t) % railCount];
+        const jitter = cellW * lerp(.07, .23, c);
+        const cx = clamp(rails[slot] + rnd(-jitter, jitter), 10, W - 10);
+        const cy = clamp((y0 + y1) / 2 + rnd(-step * .25, step * .25), y0 + 8, y1 - 8);
+        // Alternating lean reads like a hand-built collage, not confetti.
+        const lean = (band + slot + bandOffset) % 2 ? -1 : 1;
+        const rot = lean * rnd(0, lerp(1.5, 25, c)) * (k === 'wide' ? .5 : 1);
         const it = make(f, cx, cy, s, rot, c);
         if (!ok(it)) continue;
         commit(it);
-        // tidy zone: mirrored twin on the other side
+        bandUses.set(band, used + 1);
+        // At the quiet top, mirror a restrained pair across the same visual axis.
         if (c < .16 && !mobile) {
           const tw = make(f, W - cx, cy, s, -rot, c);
           if (ok(tw)) commit(tw);
@@ -97,7 +115,7 @@
       return false;
     }
 
-    // corners first (always filled)
+    // Corners establish the composition before the looser bands are filled.
     const corner = (x, y, c) => {
       const cand = poolFor(tags).filter((g) => { const k = kindOf(g); return k === 'tiny' || k === 'small' || k === 'med'; });
       const f = pick(cand.length ? cand : ALL), m = META[f];

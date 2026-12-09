@@ -61,5 +61,18 @@
 <script src="zelda.js"></script>
 <script src="notes.js"></script>
 <script src="eggs.js"></script>
+<script>
+(() => {
+  const root = document.getElementById('site');
+  const missing = [];
+  if (!window.APA) missing.push('assets/manifest.js');
+  if (!window.CAMSWORD) missing.push('assets/camsword.js');
+  if (!window.CHAOS) missing.push('chaos.js');
+  if (!window.SCENES) missing.push('scenes.js');
+  if (!root.querySelector('.sec')) missing.push('site.js or one of its dependencies');
+  if (!missing.length) return;
+  root.innerHTML = `<section style="min-height:70vh;padding:90px 24px;background:#000080;color:#fff;font:18px/1.5 Arial,sans-serif"><div style="max-width:850px;margin:auto;padding:28px;background:#111;border:4px ridge #c0c0c0;box-shadow:8px 8px #000"><h1 style="color:#ff0;margin:0 0 16px">A.P.A. could not start</h1><p>The GitHub Pages upload is missing required project files. This usually happens when only the loose files are uploaded and the folders are left behind.</p><p><b>Check that these are present at the repository root:</b></p><ul>${missing.map(x => `<li><code>${x}</code></li>`).join('')}<li><code>assets/gifs/</code></li><li><code>assets/tex/</code></li><li><code>assets/sfx/</code></li><li><code>assets/camsword/</code></li><li><code>fonts/</code></li><li><code>dream/</code></li></ul><p>Upload the contents of the complete project folder, preserving every subfolder, then commit and push again.</p></div></section>`;
+})();
+</script>
 </body>
 </html>
