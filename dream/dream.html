@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dream.exe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="dream.css">
+<link rel="stylesheet" href="embed.css">
+<script src="../assets/manifest.js"></script>
+</head>
+<body>
+<main class="dream-wrap">
+  <h1 class="sr">Dream: a world you can walk around in</h1>
+  <div class="vbox"><div id="view" class="view" tabindex="0" aria-label="Dream world. Arrow keys or WASD to walk, Enter to interact, number keys to use effects.">
+    <div id="world" class="world"><div id="bg" class="bg"></div><div id="ents"></div><img id="me" class="me" src="../assets/gifs/n-064.gif" alt=""></div>
+    <div id="fx" class="fx"></div>
+    <div id="title" class="title"><p class="t1">you fell asleep.</p><p class="t2">walk with arrows / WASD · Enter to touch things · 1–4 to use effects</p><button class="btn98" id="t-go" type="button">Dream</button></div>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <div id="where" class="where"></div>
+  </div></div>
+  <aside class="w98 hud">
+    <div class="tb"><span>Effects</span></div>
+    <div class="body">
+      <ul id="effects" class="effects"></ul>
+      <p class="hint" id="hint">Four doors. Something waits in each.</p>
+      <div class="hud-btns"><button class="btn98" id="b-nexus" type="button">Back to the doors</button><button class="btn98" id="b-wake" type="button">Wake up</button></div>
+    </div>
+  </aside>
+  <div class="pad" aria-hidden="true"><button data-k="up">▲</button><button data-k="left">◀</button><button data-k="act">●</button><button data-k="right">▶</button><button data-k="down">▼</button></div>
+</main>
+<script src="common.js"></script>
+<script src="dream.js"></script>
+<script>
+/* fit the 960x600 view into whatever window we are in */
+(function () {
+  const v = document.getElementById('view'), root = document.documentElement;
+  const fit = () => { const hud = document.querySelector('.hud').offsetHeight + 14; const z = Math.min(1, (innerWidth - 8) / 960, Math.max(.3, (innerHeight - hud) / 600)); v.style.setProperty('--z', z.toFixed(3)); };
+  fit(); addEventListener('resize', fit); new ResizeObserver(fit).observe(document.querySelector('.hud'));
+  document.getElementById('b-wake').addEventListener('click', () => { try { parent.postMessage({ apa: 'dream-close' }, location.origin); } catch (e) {} });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Fallback faces only: the site asks for 1990s system fonts first (Impact, Comic Sans MS, Cooper Black,
+   Courier New, MS Sans Serif...). These load only for visitors whose system lacks the originals. SIL OFL. */
+@font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(anton-400.woff2) format('woff2')}
+@font-face{font-family:'Bungee';font-weight:400;font-display:swap;src:url(bungee-400.woff2) format('woff2')}
+@font-face{font-family:'Monoton';font-weight:400;font-display:swap;src:url(monoton-400.woff2) format('woff2')}
+@font-face{font-family:'Fascinate Inline';font-weight:400;font-display:swap;src:url(fascinate-inline-400.woff2) format('woff2')}
+@font-face{font-family:'Comic Neue';font-weight:400;font-display:swap;src:url(comic-neue-400.woff2) format('woff2')}
+@font-face{font-family:'Comic Neue';font-weight:700;font-display:swap;src:url(comic-neue-700.woff2) format('woff2')}
+@font-face{font-family:'Sniglet';font-weight:800;font-display:swap;src:url(sniglet-800.woff2) format('woff2')}
+@font-face{font-family:'VT323';font-weight:400;font-display:swap;src:url(vt323-400.woff2) format('woff2')}

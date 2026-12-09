@@ -1,0 +1,115 @@
+/* A.P.A. palette system — one dark base, one warm paper, one Windows chrome.
+   Each section gets a small, related accent set instead of unrelated neon colours. */
+:root {
+  --apa-night: #16072d;
+  --apa-ink: #080611;
+  --apa-deep: #21103a;
+  --apa-purple: #5a14c8;
+  --apa-magenta: #b31e9b;
+  --apa-orange: #f35a21;
+  --apa-lime: #7dff1a;
+  --apa-cyan: #14f0ff;
+  --apa-pink: #ff1fa8;
+  --apa-yellow: #e8ff00;
+  --apa-paper: #f4eddc;
+  --apa-blue: #243a82;
+  --apa-chrome: #c0c0c0;
+  --apa-window: #e5dfd2;
+  --navy: var(--apa-blue);
+  --purple: var(--apa-purple);
+  --maroon: #70254d;
+  --green: #286b46;
+  --lime: var(--apa-lime);
+  --yellow: var(--apa-yellow);
+  --cyan: var(--apa-cyan);
+  --magenta: var(--apa-magenta);
+  --red: var(--apa-orange);
+  --blue: #536bcb;
+}
+
+.sec { --c1: var(--apa-yellow); --c2: var(--apa-magenta); --c3: var(--apa-cyan); --panel-edge: var(--apa-cyan); --panel-head: var(--apa-purple); }
+#home      { --c1:#e8ff00; --c2:#b31e9b; --c3:#14f0ff; --panel-edge:#f35a21; --panel-head:#5a14c8; }
+#guestbook { --c1:#14f0ff; --c2:#536bcb; --c3:#e8ff00; --panel-edge:#b31e9b; --panel-head:#243a82; }
+#music     { --c1:#ff1fa8; --c2:#7a3be0; --c3:#e8ff00; --panel-edge:#14f0ff; --panel-head:#5a14c8; }
+#photos    { --c1:#f35a21; --c2:#ff1fa8; --c3:#14f0ff; --panel-edge:#e8ff00; --panel-head:#b31e9b; }
+#cosmos    { --c1:#14f0ff; --c2:#a86be0; --c3:#e8ff00; --panel-edge:#a86be0; --panel-head:#42246e; }
+#garden    { --c1:#7dff1a; --c2:#ff1fa8; --c3:#14f0ff; --panel-edge:#e8ff00; --panel-head:#286b46; }
+#forgotten { --c1:#f35a21; --c2:#536bcb; --c3:#7dff1a; --panel-edge:#14f0ff; --panel-head:#243a82; }
+#desktop   { --c1:#f4eddc; --c2:#344b86; --c3:#14f0ff; --panel-edge:#c0c0c0; --panel-head:#243a82; }
+#banners   { --c1:#e8ff00; --c2:#ff1fa8; --c3:#14f0ff; --panel-edge:#f35a21; --panel-head:#b31e9b; }
+#credits   { --c1:#e8ff00; --c2:#f35a21; --c3:#14f0ff; --panel-edge:#7dff1a; --panel-head:#f35a21; }
+
+/* Titles, rules, tags and window chrome all draw from the current stop's colours. */
+.sh .no { border-color: var(--c1) var(--c2) var(--c2) var(--c1); color:var(--apa-ink); }
+.sh h2 { background:linear-gradient(180deg,var(--c1) 0 50%,var(--c2) 50% 100%); -webkit-background-clip:text; background-clip:text; }
+.sh p { color:var(--c3); border-color:var(--c1) var(--c2) var(--c2) var(--c1); background:rgba(8,6,17,.92); }
+.sub { color:var(--c1); text-shadow:2px 2px 0 var(--apa-ink), 4px 4px 0 var(--c2); }
+.sub::after { background:repeating-linear-gradient(-45deg,var(--c1) 0 10px,var(--c2) 10px 20px); border-color:var(--apa-ink); }
+.scene-tag .no { background:var(--c2); color:var(--apa-paper); border-color:var(--c1); }
+
+.plate { border-color:var(--c1) var(--c2) var(--c2) var(--c1); box-shadow:inset -1px -1px #808080,inset 1px 1px #fff,5px 5px 0 var(--apa-ink); }
+.plate[data-t]::before, .vframe[data-t]::before, .slot[data-t]::before { background:linear-gradient(90deg,var(--panel-head),var(--c2)); color:#fff; text-shadow:1px 1px rgba(0,0,0,.45); }
+.plate[data-t]::after, .vframe[data-t]::after, .slot[data-t]::after { background:var(--apa-chrome); color:#111; }
+.bigbtn, .retro-button-farm, .banner-intro { border-color:var(--c1) var(--c2) var(--c2) var(--c1); }
+.bigbtn { box-shadow:inset -1px -1px #808080,inset 1px 1px #fff,4px 4px 0 var(--apa-ink); }
+.bigbtn.red { background:var(--apa-orange); color:#fff !important; }
+#nav a.cur { background:var(--apa-purple); color:#fff; border-color:var(--apa-cyan) var(--apa-ink) var(--apa-ink) var(--apa-cyan); }
+.cta { background:linear-gradient(90deg,var(--apa-orange),var(--apa-magenta),var(--apa-purple)); }
+#prog i { background:repeating-linear-gradient(90deg,var(--apa-magenta) 0 6px,var(--apa-cyan) 6px 12px,var(--apa-lime) 12px 18px); }
+
+/* The old-web pieces use the same accents, but keep their familiar Win95 chrome. */
+.oldweb-title { background:linear-gradient(90deg,var(--c2),var(--panel-head),var(--c1)); }
+.oldweb-copy { color:var(--c3); border-color:var(--c1); }
+.oldweb-rule { color:var(--c1); }
+.oldweb-foot, .oldweb-foot a { color:var(--c3); }
+.webring-box { background:linear-gradient(135deg,var(--apa-blue),var(--apa-night)); border-color:var(--c1); }
+.webring-box b { color:var(--c1); }
+.webring-box span, .webring-box a { color:var(--c3); }
+.bn-wall, .retro-button-grid { border-color:var(--c1); }
+.retro-button { border-color:#fff var(--c2) var(--c2) #fff; }
+.banner-intro b { color:var(--c2); }
+.footer-title { color:var(--apa-yellow); }
+.footer-facts { background:var(--apa-yellow); border-color:var(--apa-cyan) var(--apa-magenta) var(--apa-magenta) var(--apa-cyan); }
+.footer-last { border-color:var(--apa-cyan) var(--apa-magenta) var(--apa-magenta) var(--apa-cyan); }
+
+
+/* Section furniture and link colours stay inside the page's own accent family. */
+.sec a:not(.bigbtn):not(.btn98):not(.retro-button):not(.bn):not(.scrollcue) { color:var(--c3); }
+.sec a:not(.bigbtn):not(.btn98):not(.retro-button):not(.bn):not(.scrollcue):visited { color:var(--c2); }
+.sec a:not(.bigbtn):not(.btn98):not(.retro-button):not(.bn):not(.scrollcue):hover { color:var(--c1); }
+.sec .btn.hot, .sec .btn98:hover { background:var(--c1); color:var(--apa-ink); border-color:var(--c3) var(--apa-ink) var(--apa-ink) var(--c3); }
+.sec .msgwall h3, .sec .info-grid h3, .sec .credits h4 { color:var(--panel-head); }
+.sec .msgwall .wall-log b { color:var(--c2); }
+.sec .bn-wall { outline:2px solid var(--c2); outline-offset:3px; }
+.photo-stamps { display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:18px; margin:24px auto 0; padding:14px 18px; max-width:920px; background:rgba(8,6,17,.88); border:3px ridge var(--c1); box-shadow:5px 5px 0 var(--apa-ink); }
+.photo-stamps span { display:grid; place-items:center; min-width:70px; min-height:42px; }
+.photo-stamps img { display:block; max-width:100%; max-height:90px; object-fit:contain; }
+#desktop .plate[data-t]::before { background:linear-gradient(90deg,#344b86,#536bcb); }
+
+/* Always-on CRT. The pass is subtle enough that body copy remains readable. */
+body.crt::before, body.crt::after { content:""; position:fixed; inset:0; pointer-events:none; }
+body.crt::before { z-index:9997; background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.17) 100%); box-shadow:inset 0 0 90px rgba(0,0,0,.24); }
+body.crt::after {
+  z-index:9998;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,45,70,.025),transparent 35%,rgba(45,235,255,.025) 70%,transparent);
+  background-size:100% 3px,100% 100%;
+  mix-blend-mode:multiply;
+}
+
+/* No cloned marquee strips: a single artwork instance makes one slow pass. */
+.banner-ribbon .mq-track.single-run, .bn-row .mq-track.single-run { width:max-content; animation:banner-run var(--run,45s) linear infinite; }
+.banner-ribbon .mq-track.single-run { animation-duration:78s; }
+@keyframes banner-run { from { transform:translateX(100vw); } to { transform:translateX(-100%); } }
+.vs-track { animation-direction:alternate; }
+.vs-track.rev { animation-direction:alternate-reverse; }
+@keyframes vup { to { transform:translateY(calc(-100% + 480px)); } }
+
+.planted-bloom, .click-star { color:var(--apa-lime); font:38px/1 Georgia,serif; text-shadow:2px 2px var(--apa-magenta),0 0 10px var(--apa-cyan); transform:scale(.2); transition:transform .8s cubic-bezier(.2,1.6,.4,1),opacity 1.4s; }
+.planted-bloom.grown { transform:scale(1); }
+.click-star { color:var(--apa-yellow); font-size:46px; }
+.error-mark { display:grid; place-items:center; width:32px; height:32px; color:#fff; background:var(--apa-orange); border:2px outset #fff; font:bold 24px var(--ui); }
+
+@media (prefers-reduced-motion:reduce) {
+  body.crt::after { background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px); }
+  .banner-ribbon .mq-track.single-run, .bn-row .mq-track.single-run, .vs-track { animation-duration:.001ms !important; }
+}

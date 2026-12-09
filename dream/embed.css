@@ -1,0 +1,9 @@
+/* embed.css — Dream inside a desktop window: scale the 960x600 view to fit, effects bar underneath */
+:root { --f-pixel: "VT323", "Courier New", monospace; --f-ui: "MS Sans Serif", Tahoma, Verdana, sans-serif; --focus-yellow: #E8FF00; --w-silver: #c0c0c0; --w-dark: #808080; --w-navy: #000080; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+.dream-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 4px; min-height: 0; grid-template-columns: none; }
+.vbox { flex: none; } .view { zoom: var(--z, 1); }
+.hud { width: 100%; max-width: 960px; flex: none; } .hud .body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px; } .hud .tb { display: none; }
+.effects { display: flex !important; flex-wrap: wrap; margin: 0 !important; gap: 4px !important; } .effects button { width: auto !important; display: flex !important; gap: 6px; padding: 2px 8px; min-height: 32px; } .hint { margin: 0 !important; flex: 1; min-width: 160px; font-size: 15px !important; }
+.hud-btns { display: flex !important; gap: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

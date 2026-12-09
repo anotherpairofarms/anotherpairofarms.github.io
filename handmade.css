@@ -1,0 +1,81 @@
+/* handmade.css — the band-first pages (home, music, photos) and the hand-arranged banner pieces.
+   Nothing here sets its own colours: every colour comes from the section's accent set
+   (--c1 / --c2 / --c3 / --panel-edge / --panel-head in palette.css), so the colour coding stays intact. */
+
+/* ── HOME: one focal point, a few quiet decorations ── */
+.homepage { position: relative; z-index: 3; max-width: 1040px; margin: 0 auto; padding-top: 22px; text-align: center; }
+.welcome-line { margin: 0 0 6px; font: bold 19px var(--serif); letter-spacing: .08em; color: var(--c3); text-shadow: 2px 2px 0 var(--apa-ink); }
+.titlerow { display: flex; align-items: center; justify-content: center; gap: 26px; }
+.titlerow .side { flex: none; line-height: 0; }
+.titlerow .side img { display: block; height: auto; max-width: none; }
+.titlerow .side-l { transform: translateY(10px); }
+.titlerow .side-r { transform: translateY(-14px); }
+.homepage .mega { flex: none; text-align: left; }
+.tagline { display: inline-block; margin: 16px 0 10px; padding: 5px 14px; font: bold 15px var(--mono); color: var(--c1); background: rgba(8, 6, 17, .9); border: 3px ridge var(--c2); }
+.gif-rule { margin: 8px 0 10px; line-height: 0; }
+.gif-rule img { display: inline-block; max-width: 100%; height: auto; }
+.pagemenu { margin: 12px 0 28px; font: bold 18px var(--serif); color: var(--apa-paper); text-shadow: 1px 1px 0 var(--apa-ink); }
+.pagemenu a { text-decoration: underline; }
+.intro-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; text-align: left; }
+.logo-plate { padding-bottom: 12px; }
+.logo-plate .band-logo { display: block; width: 100%; height: auto; background: #000; border: 3px ridge var(--c1); }
+.about h3 { margin: 0 0 10px; font: 900 italic 28px var(--black); color: var(--panel-head); }
+.about .lede { max-width: none; margin: 0 0 14px; font-size: 20px; }
+.about .hello { margin: 0 0 14px; font: 17px/1.4 var(--serif); color: #000; }
+.about .badges { margin-bottom: 14px; }
+.about .cta-row { margin-bottom: 4px; }
+.follow-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 30px 0 16px; }
+.follow-label { padding: 7px 12px; font: bold 14px var(--mono); color: var(--c1); background: #000; border: 2px ridge var(--c2); }
+.follow-line .bigbtn { padding: 8px 16px; font-size: 14px; }
+.homepage .counter-plate { margin-top: 6px; }
+@media (max-width: 860px) {
+  .titlerow { gap: 10px; }
+  .titlerow .side img { max-width: 76px; width: 76px; }
+  .intro-grid { grid-template-columns: minmax(0, 1fr); }
+  .logo-plate { max-width: 420px; margin: 0 auto; }
+}
+
+/* ── MUSIC ── */
+.music-page { display: grid; grid-template-columns: 130px minmax(0, 1fr) 130px; gap: 28px; align-items: start; max-width: 1060px; margin: 0 auto; }
+.m-side { display: flex; flex-direction: column; align-items: center; gap: 30px; padding-top: 36px; }
+.m-side img { display: block; max-width: 100%; height: auto; }
+.m-r { padding-top: 130px; }
+.m-mid { display: grid; gap: 22px; min-width: 0; }
+.banner-deco { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 38px auto 0; text-align: center; }
+.banner-deco > img:first-child { max-width: 100%; height: auto; padding: 6px; background: #000; border: 4px ridge var(--c1); box-shadow: 5px 5px 0 var(--apa-ink); }
+.banner-deco p { margin: 0; padding: 3px 12px; font: bold 14px var(--mono); color: var(--c3); background: rgba(8, 6, 17, .9); border: 2px ridge var(--c2); }
+@media (max-width: 860px) {
+  .music-page { grid-template-columns: minmax(0, 1fr); }
+  .m-side, .m-r { flex-direction: row; justify-content: center; padding-top: 0; }
+}
+
+/* ── PHOTOS: the banner collection under the archive ── */
+.banner-collection { max-width: 960px; margin: 40px auto 0; text-align: center; background: rgba(8, 6, 17, .92); color: #fff; }
+.bc-title { margin: 0; font: 900 italic 20px var(--black); letter-spacing: .04em; color: var(--c1); text-shadow: 2px 2px 0 var(--apa-ink); }
+.bc-table { margin: 8px auto; border-collapse: separate; border-spacing: 14px; }
+.bc-table td { padding: 8px; line-height: 0; text-align: center; vertical-align: middle; background: #000; border: 3px ridge var(--c1); }
+.bc-table img { display: inline-block; max-width: 100%; height: auto; }
+.bc-note { margin: 0; font: italic 14px var(--serif); color: var(--c3); }
+@media (max-width: 700px) { .bc-table, .bc-table tbody, .bc-table tr, .bc-table td { display: block; } .bc-table { border-spacing: 0; } .bc-table td { margin: 10px auto; width: max-content; max-width: 100%; } }
+
+/* ── BANNERS: moving rows at native size, a hand-arranged wall ── */
+.bn-row .bn { display: block; flex: none; line-height: 0; }
+.bn-row .bn img { display: block; max-width: none; max-height: none; width: auto; height: auto; }
+.banner-wall { max-width: 980px; margin: 0 auto; text-align: center; background: rgba(8, 6, 17, .92); color: #fff; }
+.wall-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; padding: 14px 8px; border-bottom: 2px dotted var(--c2); }
+.wall-row img { display: block; max-width: 100%; height: auto; }
+.banner-wall .mono { margin: 12px 0 0; color: var(--c3); }
+.bn-grid { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-inline: auto; }
+
+/* ── FOOTER: a few buttons, not a farm ── */
+.footer-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 18px 0 8px; }
+.footer-buttons img { display: block; height: auto; max-width: 100%; }
+
+/* tighter top of the page: title first, no big empty bands */
+#home.sec { padding-top: 0; padding-bottom: 0; min-height: 0; }
+#home .cbox > .wrap { padding-top: 24px; padding-bottom: 56px; }
+.counter-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.counter-row img, .follow-line img { display: block; }
+.titlerow .side img { display: block; }
+.bn-wall { background: #000 !important; }
+.bn-row { min-height: 70px; padding: 6px 0; }
